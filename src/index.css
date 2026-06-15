@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-tech: "Space Grotesk", sans-serif;
+  
+  --color-primary: #F38020; /* Moonwalk Orange */
+  --color-primary-dark: #d66d18;
+  --color-ink: #333333; /* Dark Grey instead of Black */
+  --color-paper: #FFFFFF;
+  --color-steel: #58595B; /* Logo Grey */
+  --color-surface: #F8F9FA; /* Light Surface Grey */
+  
+  /* Advanced Palette */
+  --color-slate-50: #F8F9FA;
+  --color-slate-100: #F1F3F5;
+  --color-slate-200: #E9ECEF;
+  --color-slate-300: #DEE2E6;
+  --color-slate-400: #CED4DA;
+  --color-slate-500: #ADB5BD;
+  --color-slate-600: #6C757D;
+  --color-slate-700: #495057;
+  --color-slate-800: #343A40;
+  --color-slate-900: #212529;
+  
+  --animate-spin-slow: spin 8s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+/* Client-logo strip — auto-scrolls right-to-left.
+   The inner track contains two copies of the list, so when the first copy
+   has scrolled fully out of view (-50%) the second copy is at position 0
+   and the loop is seamless. */
+@keyframes marquee-rtl {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0, black 5%, black 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, black 5%, black 95%, transparent 100%);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.75rem;
+  animation: marquee-rtl 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-ink bg-slate-50 antialiased selection:bg-primary/30 selection:text-ink relative;
+  }
+  
+  body::before {
+    content: '';
+    @apply absolute inset-0 z-0 opacity-[0.03] pointer-events-none;
+    background-image: 
+      linear-gradient(to right, #000000 1px, transparent 1px),
+      linear-gradient(to bottom, #000000 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight font-semibold;
+  }
+}
+
+/* Design Utilities */
+.text-outline {
+  -webkit-text-stroke: 1px currentColor;
+  color: transparent;
+}
+
+.glass {
+  @apply bg-white/10 backdrop-blur-xl border border-white/20;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.tech-border {
+  @apply border border-slate-200 relative;
+}
+
+.tech-border::before {
+  content: '';
+  @apply absolute -top-1 -left-1 w-2 h-2 bg-primary;
+}
+
+.tech-border::after {
+  content: '';
+  @apply absolute -bottom-1 -right-1 w-2 h-2 bg-primary;
+}
+
+.mask-fade-bottom {
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-primary transition-colors;
+}

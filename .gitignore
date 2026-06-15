@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.vercel
+
+# Build artifacts and archives
+*.zip
+dist/
+
+# Old duplicate folder (after copying to public/images/)
+public/New-images/
